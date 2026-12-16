@@ -140,3 +140,19 @@
     padding-top: var(--space-8);
   }
 }
+
+
+.catalogue-collection__search {
+  margin-bottom: var(--space-6);
+  max-width: 680px;
+}
+
+@media (max-width: 640px) {
+  .catalogue-collection__search {
+    max-width: none;
+  }
+
+  .catalogue-collection__total {
+    font-size: var(--font-size-xs);
+  }
+}

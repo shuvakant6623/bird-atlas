@@ -1,10 +1,39 @@
+import { useMemo, useState } from "react";
+
 import { PageContainer } from "../../../components/layout/PageContainer";
 import { BirdGrid } from "../components/BirdGrid";
+import { BirdSearch } from "../components/BirdSearch";
 import { birds } from "../data/birds";
 
 import "./BirdCataloguePage.css";
 
 export function BirdCataloguePage() {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredBirds = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) {
+      return birds;
+    }
+
+    return birds.filter((bird) => {
+      const searchableFields = [
+        bird.commonName,
+        bird.scientificName,
+        bird.family,
+        bird.order,
+        bird.description,
+        ...bird.habitats,
+        ...bird.nativeRange,
+      ];
+
+      return searchableFields.some((field) =>
+        field.toLowerCase().includes(query),
+      );
+    });
+  }, [searchQuery]);
+
   return (
     <main className="catalogue-page">
       <PageContainer>
@@ -54,12 +83,19 @@ export function BirdCataloguePage() {
               <h2 id="collection-title">Bird species</h2>
             </div>
 
-            <span className="catalogue-collection__total">
-              {birds.length} species
+            <span className="catalogue-collection__total" aria-live="polite">
+              Showing {filteredBirds.length} of {birds.length} species
             </span>
           </div>
 
-          <BirdGrid birds={birds} />
+          <div className="catalogue-collection__search">
+            <BirdSearch value={searchQuery} onChange={setSearchQuery} />
+          </div>
+
+          <BirdGrid
+            birds={filteredBirds}
+            emptyMessage={`No birds found for "${searchQuery}". Try another name, family, or habitat.`}
+          />
         </section>
       </PageContainer>
     </main>
