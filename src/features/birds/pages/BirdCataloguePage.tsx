@@ -1,6 +1,11 @@
 import { useMemo, useState } from "react";
 
 import { PageContainer } from "../../../components/layout/PageContainer";
+import { BirdFilters } from "../components/BirdFilters";
+import type {
+  ConservationFilter,
+  HabitatFilter,
+} from "../components/BirdFilters";
 import { BirdGrid } from "../components/BirdGrid";
 import { BirdSearch } from "../components/BirdSearch";
 import { birds } from "../data/birds";
@@ -9,30 +14,46 @@ import "./BirdCataloguePage.css";
 
 export function BirdCataloguePage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedHabitat, setSelectedHabitat] = useState<HabitatFilter>("all");
+  const [selectedConservation, setSelectedConservation] =
+    useState<ConservationFilter>("all");
+
+  const hasActiveFilters =
+    selectedHabitat !== "all" || selectedConservation !== "all";
 
   const filteredBirds = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    if (!query) {
-      return birds;
-    }
-
     return birds.filter((bird) => {
-      const searchableFields = [
-        bird.commonName,
-        bird.scientificName,
-        bird.family,
-        bird.order,
-        bird.description,
-        ...bird.habitats,
-        ...bird.nativeRange,
-      ];
+      const matchesSearch =
+        !query ||
+        [
+          bird.commonName,
+          bird.scientificName,
+          bird.family,
+          bird.order,
+          bird.description,
+          ...bird.habitats,
+          ...bird.nativeRange,
+        ].some((field) => field.toLowerCase().includes(query));
 
-      return searchableFields.some((field) =>
-        field.toLowerCase().includes(query),
-      );
+      const matchesHabitat =
+        selectedHabitat === "all" || bird.habitats.includes(selectedHabitat);
+
+      const matchesConservation =
+        selectedConservation === "all" ||
+        (selectedConservation === "unassessed"
+          ? bird.conservationStatus === null
+          : bird.conservationStatus?.category === selectedConservation);
+
+      return matchesSearch && matchesHabitat && matchesConservation;
     });
-  }, [searchQuery]);
+  }, [searchQuery, selectedHabitat, selectedConservation]);
+
+  function resetFilters() {
+    setSelectedHabitat("all");
+    setSelectedConservation("all");
+  }
 
   return (
     <main className="catalogue-page">
@@ -92,9 +113,18 @@ export function BirdCataloguePage() {
             <BirdSearch value={searchQuery} onChange={setSearchQuery} />
           </div>
 
+          <BirdFilters
+            habitat={selectedHabitat}
+            conservation={selectedConservation}
+            onHabitatChange={setSelectedHabitat}
+            onConservationChange={setSelectedConservation}
+            onReset={resetFilters}
+            hasActiveFilters={hasActiveFilters}
+          />
+
           <BirdGrid
             birds={filteredBirds}
-            emptyMessage={`No birds found for "${searchQuery}". Try another name, family, or habitat.`}
+            emptyMessage="No birds match your search and selected filters. Try changing or resetting them."
           />
         </section>
       </PageContainer>
