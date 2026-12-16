@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, HashRouter, Route, Routes } from "react-router";
 
 import { MobileBottomNav } from "./components/layout/MobileBottomNav";
 import { SiteHeader } from "./components/layout/SiteHeader";
@@ -6,8 +6,10 @@ import { BirdCataloguePage } from "./features/birds/pages/BirdCataloguePage";
 import { BirdDetailPage } from "./features/birds/pages/BirdDetailPage";
 
 function App() {
+  const Router = window.electronAPI?.isDesktop ? HashRouter : BrowserRouter;
+
   return (
-    <BrowserRouter>
+    <Router>
       <SiteHeader />
 
       <Routes>
@@ -16,7 +18,7 @@ function App() {
       </Routes>
 
       <MobileBottomNav />
-    </BrowserRouter>
+    </Router>
   );
 }
 
