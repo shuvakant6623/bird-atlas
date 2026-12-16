@@ -1,3 +1,4 @@
+
 {
   "name": "bird-atlas",
   "private": true,
@@ -17,6 +18,9 @@
   "build": {
     "appId": "com.birdatlas.desktop",
     "productName": "Bird Atlas",
+    "directories": {
+      "buildResources": "build"
+    },
     "files": [
       "dist/**/*",
       "electron/**/*",
@@ -26,7 +30,8 @@
       "target": [
         "AppImage"
       ],
-      "category": "Education"
+      "category": "Education",
+      "icon": "build/icon.png"
     }
   },
   "dependencies": {
