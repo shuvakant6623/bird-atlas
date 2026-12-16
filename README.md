@@ -1,40 +1,53 @@
 # Bird Atlas
 
-A modern bird field guide and species discovery experience, built with React and TypeScript.
+**Discover, explore, and learn about birds.**
 
-Bird Atlas aims to make bird exploration intuitive through an accessible, responsive interface for discovering species and learning about their characteristics.
+Bird Atlas is a modern, responsive bird discovery application built with React, TypeScript, and Electron. It provides a searchable catalogue of bird species, detailed species profiles, habitat and conservation filters, and a native Linux desktop experience.
 
-> Currently under active development.
+## Features
 
-## Project Status
+### Bird Discovery
 
-The repository currently contains the React application scaffold, development tooling, and initial project configuration. Bird-specific application features are planned and will be implemented incrementally.
+- Browse a catalogue of bird species.
+- View individual species profiles.
+- Explore scientific names, families, descriptions, habitats, and native ranges.
+- Navigate between the catalogue and species detail pages.
 
-## Product Vision
+### Search and Organization
 
-Bird Atlas is being designed as a digital field guide that makes bird species information easy to explore and understand.
+- Search birds by name and available species information.
+- Filter species by habitat.
+- Filter by IUCN conservation category.
+- Sort by common name, scientific name, and conservation category.
 
-### Planned Features
+### User Interface
 
-- **Bird Catalogue** — Browse a structured collection of bird species.
-- **Species Profiles** — Explore detailed information about individual birds.
-- **Search** — Find species by name and relevant attributes.
-- **Category Filtering** — Narrow down species by selected characteristics.
-- **Responsive Interface** — Provide an accessible experience across desktop and mobile devices.
+- Responsive layout for desktop and mobile screens.
+- Reusable React components.
+- Consistent visual design system.
+- Desktop navigation and mobile navigation.
 
-These features represent the planned product scope and are not yet implemented.
+### Desktop Application
+
+- Native Electron application for Linux.
+- Native application menu.
+- Keyboard shortcuts for zoom and fullscreen.
+- Application icon and AppImage packaging.
+- Browser-based and desktop routing support.
 
 ## Technology Stack
 
-| Technology   | Purpose                              |
-| ------------ | ------------------------------------ |
-| React        | Component-based UI                   |
-| TypeScript   | Static type checking                 |
-| Vite         | Development server and build tooling |
-| React Router | Client-side routing                  |
-| Lucide React | Icon library                         |
-| Oxlint       | Code quality and linting             |
-| Prettier     | Code formatting                      |
+| Technology       | Purpose                         |
+| ---------------- | ------------------------------- |
+| React 19         | User interface                  |
+| TypeScript       | Type safety                     |
+| Vite             | Development server and bundling |
+| React Router     | Application routing             |
+| Electron         | Desktop application             |
+| Lucide React     | Icons                           |
+| Oxlint           | Code quality                    |
+| Prettier         | Code formatting                 |
+| electron-builder | Desktop application packaging   |
 
 ## Getting Started
 
@@ -42,53 +55,113 @@ These features represent the planned product scope and are not yet implemented.
 
 - Node.js
 - npm
+- Git
 
-### Installation
-
-Clone the repository:
+### Clone the repository
 
 ```bash
 git clone https://github.com/shuvakant6623/bird-atlas.git
 cd bird-atlas
 ```
 
-Install dependencies:
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server:
+### Start the web application
 
 ```bash
 npm run dev
 ```
 
-### Available Scripts
+Open the local URL printed by Vite in your browser.
 
-| Command                | Description                            |
-| ---------------------- | -------------------------------------- |
-| `npm run dev`          | Start development server               |
-| `npm run build`        | Type-check and build production assets |
-| `npm run preview`      | Preview production build               |
-| `npm run lint`         | Run Oxlint                             |
-| `npm run format`       | Format project files                   |
-| `npm run format:check` | Check formatting consistency           |
+## Desktop Development
+
+Bird Atlas also supports running as a native Electron application.
+
+Start the desktop development environment:
+
+```bash
+npm run electron:dev
+```
+
+This starts the Vite development server and launches Electron.
+
+## Build the Application
+
+### Web production build
+
+```bash
+npm run build
+```
+
+The production web files are generated in:
+
+```text
+dist/
+```
+
+### Linux AppImage build
+
+```bash
+npm run electron:build
+```
+
+The Electron application is packaged as a Linux AppImage.
+
+Launch the generated application:
+
+```bash
+chmod +x "./dist/Bird Atlas-0.0.0.AppImage"
+"./dist/Bird Atlas-0.0.0.AppImage"
+```
+
+The generated filename may change if the application version changes.
+
+## Available Commands
+
+| Command                  | Description                              |
+| ------------------------ | ---------------------------------------- |
+| `npm run dev`            | Start the Vite development server        |
+| `npm run build`          | Type-check and build the web application |
+| `npm run preview`        | Preview the production web build         |
+| `npm run lint`           | Run Oxlint                               |
+| `npm run format`         | Format project files                     |
+| `npm run format:check`   | Check formatting                         |
+| `npm run electron:dev`   | Run the Electron development application |
+| `npm run electron:build` | Build the Linux AppImage                 |
 
 ## Project Structure
 
-Current repository structure:
-
 ```text
 bird-atlas/
+├── build/
+│   └── icon.png
+├── electron/
+│   ├── main.cjs
+│   └── preload.cjs
 ├── public/
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
 │   ├── assets/
-│   ├── App.css
+│   ├── components/
+│   │   └── layout/
+│   ├── features/
+│   │   └── birds/
+│   │       ├── components/
+│   │       ├── data/
+│   │       ├── pages/
+│   │       └── types/
+│   ├── styles/
+│   ├── types/
 │   ├── App.tsx
+│   ├── App.css
 │   ├── index.css
 │   └── main.tsx
-├── .oxlintrc.json
 ├── index.html
 ├── package.json
 ├── package-lock.json
@@ -96,31 +169,72 @@ bird-atlas/
 └── vite.config.ts
 ```
 
-The application structure will evolve as reusable components and feature modules are introduced.
+### Architecture
+
+The application uses a feature-oriented structure.
+
+- `components/layout/` contains shared application layout and navigation components.
+- `features/birds/components/` contains reusable bird catalogue components.
+- `features/birds/data/` contains the bird dataset.
+- `features/birds/pages/` contains catalogue and species detail pages.
+- `features/birds/types/` contains bird domain types.
+- `styles/` contains shared design tokens.
+- `electron/` contains Electron's main and preload processes.
+
+## Current Bird Dataset
+
+The initial catalogue includes:
+
+- Indian Peafowl
+- Indian Roller
+- Asian Koel
+- Rose-ringed Parakeet
+- Purple Sunbird
+
+The dataset and available information will expand as the project develops.
 
 ## Development Workflow
 
-The project follows a small, incremental development workflow:
+The project follows an incremental development workflow:
 
-1. Understand the feature requirements.
-2. Implement one logical unit of work.
-3. Validate application behavior.
-4. Run linting and formatting checks.
-5. Verify the production build.
+1. Identify a feature or improvement.
+2. Implement the change.
+3. Run linting and formatting checks.
+4. Build the production application.
+5. Test the web and desktop experiences.
 6. Commit changes using Conventional Commits.
 
 ## Roadmap
 
-- [x] Initialize React and TypeScript project.
-- [x] Configure Oxlint and Prettier.
-- [ ] Establish the design-token system.
-- [ ] Implement the responsive application shell.
-- [ ] Build the bird catalogue interface.
-- [ ] Implement species profiles.
-- [ ] Add search and filtering.
+- [x] Initialize React and TypeScript.
+- [x] Establish design tokens.
+- [x] Build responsive application layout.
+- [x] Implement bird catalogue.
+- [x] Implement reusable bird cards and grid.
+- [x] Add species search.
+- [x] Add habitat and conservation filters.
+- [x] Add species sorting.
+- [x] Implement species detail pages.
+- [x] Integrate Electron desktop application.
+- [x] Add native desktop menus and keyboard shortcuts.
+- [x] Add desktop application icon.
+- [x] Configure Linux AppImage packaging.
+- [ ] Expand the bird dataset and verified species information.
 - [ ] Add automated tests.
 - [ ] Establish continuous integration.
 
+## Contributing
+
+Contributions and suggestions are welcome.
+
+For significant changes, please open an issue first to discuss the proposed improvement.
+
+## License
+
+Bird Atlas is licensed under the MIT License.
+
+Copyright (c) 2026 Team AquaWings.
+
 ---
 
-**Bird Atlas** — Explore the diversity of birds.
+**Bird Atlas — Explore the diversity of birds.**

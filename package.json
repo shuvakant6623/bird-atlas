@@ -2,9 +2,13 @@
 {
   "name": "bird-atlas",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "main": "electron/main.cjs",
+  "author": "Team AquaWings",
+  "license": "MIT",
+  "description": "Discover, explore, and learn about bird species through an interactive catalogue.",
+  "homepage": "https://github.com/shuvakant6623/bird-atlas",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -31,6 +35,9 @@
         "AppImage"
       ],
       "category": "Education",
+      "synopsis": "Explore and discover bird species",
+      "description": "Bird Atlas is an interactive bird discovery application featuring species search, habitat and conservation filters, sorting, and detailed species pages.",
+      "vendor": "Team AquaWings",
       "icon": "build/icon.png"
     }
   },
