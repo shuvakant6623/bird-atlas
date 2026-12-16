@@ -1,0 +1,47 @@
+.bird-sort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bird-sort__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.bird-sort__field select {
+  min-width: 190px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.bird-sort__field select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .bird-sort {
+    justify-content: flex-start;
+  }
+
+  .bird-sort__field {
+    align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-2);
+  }
+
+  .bird-sort__field select {
+    width: 100%;
+  }
+}

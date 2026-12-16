@@ -141,7 +141,6 @@
   }
 }
 
-
 .catalogue-collection__search {
   margin-bottom: var(--space-6);
   max-width: 680px;
@@ -154,5 +153,17 @@
 
   .catalogue-collection__total {
     font-size: var(--font-size-xs);
+  }
+}
+
+.catalogue-collection__sorting {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-5);
+}
+
+@media (max-width: 600px) {
+  .catalogue-collection__sorting {
+    justify-content: stretch;
   }
 }

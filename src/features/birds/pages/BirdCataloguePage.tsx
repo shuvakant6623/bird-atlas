@@ -8,15 +8,30 @@ import type {
 } from "../components/BirdFilters";
 import { BirdGrid } from "../components/BirdGrid";
 import { BirdSearch } from "../components/BirdSearch";
+import { BirdSort } from "../components/BirdSort";
+import type { BirdSortOption } from "../components/BirdSort";
 import { birds } from "../data/birds";
 
 import "./BirdCataloguePage.css";
+
+const conservationPriority: Record<string, number> = {
+  EX: 0,
+  EW: 1,
+  CR: 2,
+  EN: 3,
+  VU: 4,
+  NT: 5,
+  LC: 6,
+  DD: 7,
+  NE: 8,
+};
 
 export function BirdCataloguePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedHabitat, setSelectedHabitat] = useState<HabitatFilter>("all");
   const [selectedConservation, setSelectedConservation] =
     useState<ConservationFilter>("all");
+  const [sortOption, setSortOption] = useState<BirdSortOption>("common-asc");
 
   const hasActiveFilters =
     selectedHabitat !== "all" || selectedConservation !== "all";
@@ -49,6 +64,45 @@ export function BirdCataloguePage() {
       return matchesSearch && matchesHabitat && matchesConservation;
     });
   }, [searchQuery, selectedHabitat, selectedConservation]);
+
+  const sortedBirds = useMemo(() => {
+    const result = [...filteredBirds];
+
+    result.sort((a, b) => {
+      switch (sortOption) {
+        case "common-asc":
+          return a.commonName.localeCompare(b.commonName);
+
+        case "common-desc":
+          return b.commonName.localeCompare(a.commonName);
+
+        case "scientific-asc":
+          return a.scientificName.localeCompare(b.scientificName);
+
+        case "scientific-desc":
+          return b.scientificName.localeCompare(a.scientificName);
+
+        case "conservation": {
+          const aPriority = a.conservationStatus
+            ? (conservationPriority[a.conservationStatus.category] ?? 9)
+            : 10;
+
+          const bPriority = b.conservationStatus
+            ? (conservationPriority[b.conservationStatus.category] ?? 9)
+            : 10;
+
+          return (
+            aPriority - bPriority || a.commonName.localeCompare(b.commonName)
+          );
+        }
+
+        default:
+          return 0;
+      }
+    });
+
+    return result;
+  }, [filteredBirds, sortOption]);
 
   function resetFilters() {
     setSelectedHabitat("all");
@@ -105,7 +159,7 @@ export function BirdCataloguePage() {
             </div>
 
             <span className="catalogue-collection__total" aria-live="polite">
-              Showing {filteredBirds.length} of {birds.length} species
+              Showing {sortedBirds.length} of {birds.length} species
             </span>
           </div>
 
@@ -122,8 +176,12 @@ export function BirdCataloguePage() {
             hasActiveFilters={hasActiveFilters}
           />
 
+          <div className="catalogue-collection__sorting">
+            <BirdSort value={sortOption} onChange={setSortOption} />
+          </div>
+
           <BirdGrid
-            birds={filteredBirds}
+            birds={sortedBirds}
             emptyMessage="No birds match your search and selected filters. Try changing or resetting them."
           />
         </section>
