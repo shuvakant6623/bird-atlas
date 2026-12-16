@@ -187,3 +187,14 @@
     transform: none;
   }
 }
+.bird-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+
+.bird-card-link:focus-visible {
+  outline: 3px solid var(--color-primary, #315c45);
+  outline-offset: 4px;
+}
