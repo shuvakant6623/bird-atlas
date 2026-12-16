@@ -1,0 +1,40 @@
+.bird-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.bird-grid__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 2rem;
+  border: 1px dashed var(--color-border, #d8ded5);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--color-surface, #ffffff);
+  text-align: center;
+  color: var(--color-text-secondary, #66736b);
+}
+
+.bird-grid__empty p {
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .bird-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .bird-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
